@@ -10,6 +10,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23264653' stroke-width='2.4'/%3E%3Cpolyline points='8.5,20.5 13.5,14.5 17.5,17.5 23.5,9.5' fill='none' stroke='%232a9d8f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='23.5' cy='9.5' r='2.2' fill='%23e9c46a'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net">
+  <link rel="dns-prefetch" href="https://images.higgs.ai">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
@@ -32,6 +34,12 @@
         </svg>
         <span>OurBank</span>
       </a>
+      <nav class="nav-sections" aria-label="Sections">
+        <a class="nav-section-link" href="#meet">Highlights</a>
+        <a class="nav-section-link" href="#flow">Flow</a>
+        <a class="nav-section-link" href="#modes">Use modes</a>
+        <a class="nav-section-link" href="#services">Services</a>
+      </nav>
       <div class="nav-right">
         <nav class="nav-links" aria-label="Primary">
           <a class="nav-link" href="./registration.html">Register</a>
@@ -57,6 +65,7 @@
     <nav class="mobile-menu-links" aria-label="Mobile">
       <a href="./registration.html">Register <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="./login.html">Login <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#modes">Use modes <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="#services">Services <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </nav>
     <div class="mobile-menu-foot">
@@ -69,6 +78,11 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
+      <!-- Ambient backdrop: decorative, muted, paused offscreen and under reduced motion (home.js) -->
+      <div class="hero-media" aria-hidden="true">
+        <video class="ambient-video" data-ambient-video autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" disablepictureinpicture src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260423_161253_c72b1869-400f-45ed-ac0c-52f68c2ed5bd.mp4"></video>
+        <div class="media-scrim hero-scrim"></div>
+      </div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow-badge hero-eyebrow">Savings at 7.00% p.a.</p>
@@ -81,10 +95,34 @@
           </h1>
           <p class="lead hero-lead">Your money, your future, our priority. Save, borrow and invest from one secure account, and move money in seconds.</p>
           <div class="hero-actions">
-            <a class="btn btn-lg" href="./registration.html">Open an account
-              <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <a class="btn btn-lg btn-pill-arrow" href="./registration.html">Open an account
+              <span class="btn-circle"><svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </a>
             <a class="btn btn-lg btn-secondary" href="./login.html">Login</a>
+          </div>
+          <!-- Wordmark marquee. PLACEHOLDER COPY: generic OurBank product labels, review before launch.
+               The second group is a visual clone for the seamless loop and is hidden from assistive tech. -->
+          <div class="marquee hero-marquee" data-loop role="group" aria-label="Included with an OurBank account" tabindex="0">
+            <div class="marquee-track">
+              <ul class="marquee-group">
+                <li class="wordmark wm-serif">Savings</li>
+                <li class="wordmark wm-black">Zero Charge</li>
+                <li class="wordmark wm-italic">Rewards</li>
+                <li class="wordmark wm-mono">Fixed Deposit</li>
+                <li class="wordmark wm-palatino">Mutual Funds</li>
+                <li class="wordmark wm-condensed">Personal Loans</li>
+                <li class="wordmark wm-verdana">24/7 Support</li>
+              </ul>
+              <ul class="marquee-group" aria-hidden="true">
+                <li class="wordmark wm-serif">Savings</li>
+                <li class="wordmark wm-black">Zero Charge</li>
+                <li class="wordmark wm-italic">Rewards</li>
+                <li class="wordmark wm-mono">Fixed Deposit</li>
+                <li class="wordmark wm-palatino">Mutual Funds</li>
+                <li class="wordmark wm-condensed">Personal Loans</li>
+                <li class="wordmark wm-verdana">24/7 Support</li>
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -141,6 +179,79 @@
       </div>
     </section>
 
+    <!-- ============ MEET OURBANK (intro + bento) ============ -->
+    <section class="meet section" id="meet" aria-labelledby="meet-title">
+      <div class="container">
+        <div class="meet-intro">
+          <div class="meet-lede">
+            <h2 class="h2" id="meet-title" data-reveal>Meet <span class="text-gradient-green">OurBank.</span></h2>
+            <div data-reveal data-delay="100">
+              <a class="btn btn-pill-arrow" href="#services">Discover it
+                <span class="btn-circle"><svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </div>
+          </div>
+          <p class="meet-statement" data-reveal data-delay="120">A modern digital account built to help your savings grow steadily while staying liquid, secure, and always within reach.</p>
+        </div>
+
+        <div class="bento">
+          <div class="bento-cell bento-cell--wide" data-reveal data-delay="0">
+            <article class="bento-card bento-card--media">
+              <span class="bento-bg" aria-hidden="true"></span>
+              <span class="media-scrim bento-scrim" aria-hidden="true"></span>
+              <h3>Savings that bloom</h3>
+              <p>Earn steady 7.00% p.a. returns with automated tracking and zero-charge transactions.</p>
+            </article>
+          </div>
+          <div class="bento-cell" data-reveal data-delay="90">
+            <article class="bento-card bento-card--dark">
+              <h3>Always fluid,<br>always ready.</h3>
+              <p>Instant deposits and withdrawals with full balance visibility, no hidden waits.</p>
+            </article>
+          </div>
+          <div class="bento-cell" data-reveal data-delay="180">
+            <article class="bento-card bento-card--dark">
+              <h3>Fully<br>automated.</h3>
+              <p>Real-time ledger updates, reward points, and 24/7 monitoring running quietly behind the scenes.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ECOSYSTEM BAND ============ -->
+    <!-- PLACEHOLDER COPY: generic capability labels standing in for partner marks. Swap in approved
+         partner names before launch, or keep them generic; nothing here names a real company. -->
+    <section class="backers" aria-label="Ecosystem">
+      <div class="container backers-grid">
+        <p class="backers-caption">Powered by resilient rails<br>and forward-thinking partners.</p>
+        <div class="marquee marquee--reverse backers-marquee" data-loop role="group" aria-label="What OurBank runs on" tabindex="0">
+          <div class="marquee-track">
+            <ul class="marquee-group">
+              <li class="wordmark wm-palatino">Payments Rail</li>
+              <li class="wordmark wm-black">Card Network</li>
+              <li class="wordmark wm-italic">Cloud Infrastructure</li>
+              <li class="wordmark wm-mono">Identity + KYC</li>
+              <li class="wordmark wm-serif">Fraud Monitoring</li>
+              <li class="wordmark wm-condensed">Open Banking</li>
+              <li class="wordmark wm-verdana">Treasury</li>
+              <li class="wordmark wm-light">Core Ledger</li>
+            </ul>
+            <ul class="marquee-group" aria-hidden="true">
+              <li class="wordmark wm-palatino">Payments Rail</li>
+              <li class="wordmark wm-black">Card Network</li>
+              <li class="wordmark wm-italic">Cloud Infrastructure</li>
+              <li class="wordmark wm-mono">Identity + KYC</li>
+              <li class="wordmark wm-serif">Fraud Monitoring</li>
+              <li class="wordmark wm-condensed">Open Banking</li>
+              <li class="wordmark wm-verdana">Treasury</li>
+              <li class="wordmark wm-light">Core Ledger</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ MONEY MOVEMENT ============ -->
     <section class="flow section" id="flow" aria-labelledby="flow-title">
       <div class="container">
@@ -179,8 +290,8 @@
 
         <div class="flow-foot" data-reveal data-delay="100">
           <p class="lead">Already banking with us? Log in to your account.</p>
-          <a class="btn" href="./login.html">Continue securely
-            <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a class="btn btn-pill-arrow" href="./login.html">Continue securely
+            <span class="btn-circle"><svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
         </div>
       </div>
@@ -212,6 +323,55 @@
               <p>Need help? Our dedicated team is always here to assist you, day or night.</p>
             </li>
           </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ USE MODES (ambient video card) ============ -->
+    <section class="modes section" id="modes" aria-labelledby="modes-title">
+      <div class="container modes-grid">
+        <div class="modes-copy">
+          <p class="eyebrow-badge" data-reveal>OurBank in Practice</p>
+          <h2 class="h2 modes-title" id="modes-title" data-reveal data-delay="80">Use modes</h2>
+          <p class="lead modes-lead" data-reveal data-delay="160">One account, three everyday rhythms. Pick a mode to see how OurBank fits the way you spend, save and borrow.</p>
+          <div class="mode-tabs" role="tablist" aria-labelledby="modes-title" data-reveal data-delay="240">
+            <button class="mode-tab is-active" type="button" role="tab" id="mode-tab-commerce" data-mode-tab="commerce" aria-selected="true" aria-controls="mode-panel-commerce">Commerce</button>
+            <button class="mode-tab" type="button" role="tab" id="mode-tab-savings" data-mode-tab="savings" aria-selected="false" aria-controls="mode-panel-savings" tabindex="-1">Savings</button>
+            <button class="mode-tab" type="button" role="tab" id="mode-tab-loans" data-mode-tab="loans" aria-selected="false" aria-controls="mode-panel-loans" tabindex="-1">Loans</button>
+          </div>
+        </div>
+
+        <div class="mode-card" data-reveal="scale" data-delay="120">
+          <div class="mode-media" aria-hidden="true">
+            <video class="ambient-video" data-ambient-video autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" disablepictureinpicture src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260423_183428_ab5e672a-f608-4dcb-b319-f3e040f02e2d.mp4"></video>
+            <div class="media-scrim mode-scrim"></div>
+          </div>
+          <div class="mode-panels">
+            <div class="mode-panel is-active" role="tabpanel" id="mode-panel-commerce" data-mode-panel="commerce" aria-labelledby="mode-tab-commerce">
+              <h3>Pay, earn and keep moving.</h3>
+              <p>Zero-charge transactions on every purchase, with reward points you can redeem online and at select stores.</p>
+              <a class="circle-link" href="./registration.html">
+                <span class="circle-link-icon"><svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span>Know more<span class="visually-hidden"> about paying with OurBank</span></span>
+              </a>
+            </div>
+            <div class="mode-panel" role="tabpanel" id="mode-panel-savings" data-mode-panel="savings" aria-labelledby="mode-tab-savings" hidden>
+              <h3>Let idle money get to work.</h3>
+              <p>Earn 7.00% p.a. on your balance, follow every rupee of interest as it lands, and withdraw whenever you need it.</p>
+              <a class="circle-link" href="#services">
+                <span class="circle-link-icon"><svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span>Know more<span class="visually-hidden"> about saving with OurBank</span></span>
+              </a>
+            </div>
+            <div class="mode-panel" role="tabpanel" id="mode-panel-loans" data-mode-panel="loans" aria-labelledby="mode-tab-loans" hidden>
+              <h3>Borrow on your terms.</h3>
+              <p>A personal loan when you need funds, with the freedom to foreclose anytime at zero charge.</p>
+              <a class="circle-link" href="#services">
+                <span class="circle-link-icon"><svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span>Know more<span class="visually-hidden"> about borrowing with OurBank</span></span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -358,8 +518,8 @@
           <span class="line"><span><span class="text-gradient-green">effectively</span>?</span></span>
           <span class="footer-cta-sub" data-reveal data-delay="300">Let's get started.</span>
         </h2>
-        <a class="btn btn-light btn-lg" href="./registration.html" data-reveal data-delay="200">Open an account
-          <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <a class="btn btn-light btn-lg btn-pill-arrow" href="./registration.html" data-reveal data-delay="200">Open an account
+          <span class="btn-circle"><svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
       </div>
     </div>
