@@ -187,6 +187,16 @@
   --dur-slow: 800ms;
   --dur-reveal: 900ms;
 
+  /* Vault dial theme transition (ui.js + base.css). data-theme flips as the transition starts, so
+     these are keyed to the theme being revealed: this block is the unlock, opening onto light. */
+  --vd-dur: 1500ms;
+  --vd-ease: cubic-bezier(0.32, 0.14, 0.5, 0.92);
+  --vd-rim: var(--teal-500);
+  --vd-rim-accent: var(--violet-500);
+  --vd-tick: color-mix(in srgb, var(--ink-700) 48%, transparent);
+  --vd-tick-major: var(--teal-600);
+  --vd-glow: color-mix(in srgb, var(--teal-500) 32%, transparent);
+
   /* Layers */
   --z-nav: 100;
   --z-menu: 110;
@@ -289,6 +299,15 @@
   --marquee-fg: color-mix(in srgb, var(--fg) 58%, transparent);
   --backer-fg: color-mix(in srgb, var(--fg) 50%, transparent);
 
+  /* Vault dial: the lock, closing onto obsidian */
+  --vd-dur: 1600ms;
+  --vd-ease: cubic-bezier(0.35, 0.15, 0.55, 0.92);
+  --vd-rim: var(--green-neon);
+  --vd-rim-accent: var(--violet-neon);
+  --vd-tick: color-mix(in srgb, var(--dk-fg) 42%, transparent);
+  --vd-tick-major: var(--green-neon);
+  --vd-glow: color-mix(in srgb, var(--violet-neon) 42%, transparent);
+
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 16px -8px rgb(0 0 0 / 0.6);
   --shadow-md: 0 2px 6px rgb(0 0 0 / 0.45), 0 20px 48px -20px rgb(0 0 0 / 0.7);
   --shadow-lg: 0 30px 80px -30px rgb(0 0 0 / 0.8);
@@ -325,7 +344,9 @@
   }
 }
 
-/* Smooth theme switch: ui.js adds .theme-switching for ~400ms */
+/* Theme cross-fade: ui.js adds .theme-switching for ~400ms. A toggle click uses the vault dial view
+   transition instead (base.css); this is the path for OS scheme changes, plain OB.setTheme calls and
+   browsers without View Transitions. The two never run together. */
 html.theme-switching, html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
   transition: background-color 380ms ease, color 200ms ease, border-color 380ms ease, fill 200ms ease, stroke 200ms ease, box-shadow 380ms ease !important;
 }

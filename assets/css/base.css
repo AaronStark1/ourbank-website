@@ -589,7 +589,7 @@ body.menu-open .site-nav::after { transform: scaleX(0); }
   background: color-mix(in srgb, var(--surface) 60%, transparent);
   transition: border-color var(--dur), background-color var(--dur), transform var(--dur) var(--ease-out), box-shadow var(--dur);
 }
-.theme-toggle:hover { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); transform: translateY(-1px); }
+.theme-toggle:hover, .theme-toggle.vd-held { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); transform: translateY(-1px); }
 .theme-toggle:active { transform: scale(0.94); }
 .theme-toggle svg { position: absolute; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 600ms var(--ease-spring), opacity 300ms; }
 .theme-toggle .icon-sun { opacity: 1; transform: rotate(0) scale(1); }
@@ -597,6 +597,59 @@ body.menu-open .site-nav::after { transform: scaleX(0); }
 [data-theme="dark"] .theme-toggle .icon-sun { opacity: 0; transform: rotate(90deg) scale(0.4); }
 [data-theme="dark"] .theme-toggle .icon-moon { opacity: 1; transform: rotate(0) scale(1); color: var(--violet-neon); }
 .site-nav.over-dark .theme-toggle, body.menu-open .theme-toggle { border-color: var(--dk-line-strong); background: color-mix(in srgb, var(--dk-fg) 8%, transparent); }
+/* Tactile detent on a press: the new glyph clicks round one notch, the way the dial is turning */
+.theme-toggle.is-detent svg { --vd-turn: -1; animation: vd-detent 460ms var(--ease-spring); }
+[data-theme="dark"] .theme-toggle.is-detent svg { --vd-turn: 1; }
+@keyframes vd-detent { from { transform: rotate(calc(var(--vd-turn) * -28deg)) scale(0.8); } }
+
+/* ---------- Vault dial theme transition ----------
+   A toggle click runs a View Transition (ui.js): the new theme opens through a circular aperture
+   from the button's centre while a calibrated dial rides the edge. Timing and colour come from the
+   --vd-* tokens. The snapshots are compositor images, so live video and cross-origin media need no
+   canvas access. Every transition rule is scoped to html.vt-active, which ui.js holds only for the
+   length of a run, so no other view transition inherits any of it. */
+
+/* Held while ui.js flips data-theme, so the new snapshot shows settled colours, not a mid-fade */
+html.vt-capturing,
+html.vt-capturing *,
+html.vt-capturing *::before,
+html.vt-capturing *::after { transition: none !important; }
+
+/* The pressed toggle and the dial each ride on their own layer above the two page snapshots */
+html.vt-active .theme-toggle.vd-origin { view-transition-name: theme-toggle; }
+html.vt-active .vault-dial-overlay.is-active { view-transition-name: vault-dial; }
+
+html.vt-active::view-transition-old(root),
+html.vt-active::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.vt-active::view-transition-old(root) { z-index: 1; }
+/* Shut until ui.js opens it, so the new theme can never show a frame early */
+html.vt-active::view-transition-new(root) { z-index: 2; clip-path: circle(0); }
+html.vt-active::view-transition-group(theme-toggle) { z-index: 3; }
+html.vt-active::view-transition-group(vault-dial) { z-index: 4; }
+/* Old copies are dropped, so the toggle never shows two glyphs. animation: none also keeps WebKit
+   from leaving its finished fade-out listed against a pseudo-element that was never rendered. */
+html.vt-active::view-transition-old(theme-toggle),
+html.vt-active::view-transition-old(vault-dial) { display: none; animation: none; }
+html.vt-active::view-transition-new(theme-toggle),
+html.vt-active::view-transition-new(vault-dial) { animation: none; mix-blend-mode: normal; }
+
+/* The dial: built once by ui.js, displayed only during a run. Its view-transition-name is what
+   paints it above the aperture; a z-index cannot reach over the transition layer. The z-index here
+   only serves the 120ms fade after a run is cut short, when the dial is an ordinary layer again. */
+.vault-dial-overlay {
+  position: fixed; inset: 0;
+  z-index: 10000;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.vault-dial-overlay.is-active { display: block; }
+/* One canvas, drawn by ui.js in the --vd-* colours of the theme being revealed */
+.vault-dial-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+@media (prefers-reduced-motion: reduce) { .vault-dial-overlay { display: none !important; } }
+@media print { .vault-dial-overlay { display: none !important; } }
 
 /* ---------- Footer ---------- */
 .site-footer {
