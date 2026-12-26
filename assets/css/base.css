@@ -260,6 +260,29 @@ ul, ol { padding: 0; list-style: none; }
 .btn-block { width: 100%; }
 .btn[disabled], .btn[aria-busy="true"] { opacity: 0.7; pointer-events: none; }
 
+/* Pill CTA with a trailing arrow circle. Padding is tightened on the circle side so the circle
+   sits an even 0.45rem from the pill edge; markup: .btn.btn-pill-arrow > span.btn-circle > svg.btn-arrow */
+.btn-pill-arrow { justify-content: space-between; gap: 0.9rem; padding: 0.4rem 0.45rem 0.4rem 1.75rem; }
+.btn-lg.btn-pill-arrow { padding: 0.45rem 0.5rem 0.45rem 2rem; }
+.btn-circle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.35rem; height: 2.35rem;
+  flex: none;
+  border-radius: var(--r-pill);
+  background: #fff;
+  color: var(--ink-900);
+  transition: transform var(--dur) var(--ease-out), background-color var(--dur-fast);
+}
+[data-theme="dark"] .btn-circle { background: var(--dk-fg); }
+/* Dark theme: --grad-violet opens on a lighter blue where a white label measures about 4.4:1.
+   The pill opens on --violet-500 instead, so its label clears AA from the first letter. */
+[data-theme="dark"] .btn-pill-arrow:not(.btn-light) { --btn-bg: linear-gradient(135deg, var(--violet-500) 0%, var(--violet-700) 100%); }
+.btn-lg .btn-circle { width: 2.75rem; height: 2.75rem; }
+.btn-pill-arrow:hover .btn-circle { transform: scale(1.06); }
+.btn-pill-arrow:hover .btn-arrow { transform: translateX(3px); }
+.btn-light.btn-pill-arrow .btn-circle { background: var(--ink-900); color: var(--dk-fg); }
+
 /* Text link with sliding underline */
 .link {
   position: relative;
@@ -284,6 +307,74 @@ ul, ol { padding: 0; list-style: none; }
 .link:hover::after { transform: scaleX(0); transform-origin: right; }
 .link .btn-arrow { transition: transform var(--dur) var(--ease-out); }
 .link:hover .btn-arrow { transform: translateX(4px); }
+
+/* Link with a leading glass circle, for copy laid over media.
+   The --glass-circle-* tokens flip per theme; on hover the circle goes solid and the arrow goes ink. */
+.circle-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--fg-strong);
+}
+.circle-link-icon {
+  width: 2.25rem; height: 2.25rem;
+  flex: none;
+  border-radius: var(--r-pill);
+  display: inline-grid;
+  place-items: center;
+  background: var(--glass-circle-bg);
+  border: 1px solid var(--line);
+  color: var(--glass-circle-fg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform var(--dur) var(--ease-out);
+}
+.circle-link:hover .circle-link-icon,
+.circle-link:focus-visible .circle-link-icon { background: var(--glass-circle-bg-hover); color: var(--ink-900); border-color: var(--line-strong); }
+.circle-link:hover .btn-arrow,
+.circle-link:focus-visible .btn-arrow { transform: translateX(3px); }
+
+/* ---------- Marquee ----------
+   Markup: .marquee[data-loop] > .marquee-track > .marquee-group + .marquee-group[aria-hidden="true"].
+   The two groups are identical, so translating the track by -50% lands exactly on the start of the
+   clone and the loop has no seam. Items carry half the gap on each side so the join is spaced like
+   every other gap. Paused by default; OB.playWhileVisible('[data-loop]') adds .playing in view. */
+.marquee {
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: var(--marquee-fade);
+  mask-image: var(--marquee-fade);
+}
+.marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll var(--marquee-dur, 22s) linear infinite;
+  animation-play-state: paused;
+}
+.marquee-group { display: flex; align-items: center; flex: none; }
+.marquee-group > * { flex: none; margin-inline: calc(var(--marquee-gap, 2.25rem) / 2); white-space: nowrap; }
+.marquee.playing .marquee-track { animation-play-state: running; }
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track { animation-play-state: paused; }
+.marquee--reverse .marquee-track { animation-direction: reverse; }
+/* The mask would also hide the focus ring, so drop it while the marquee holds keyboard focus */
+.marquee:focus-visible { -webkit-mask-image: none; mask-image: none; }
+@keyframes marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { display: block; width: 100%; animation: none; will-change: auto; }
+  .marquee-group { flex-wrap: wrap; gap: 0.75rem 1.75rem; }
+  .marquee-group > * { margin-inline: 0; }
+  .marquee-group[aria-hidden="true"] { display: none; }
+}
 
 /* ---------- Forms ---------- */
 .field { display: grid; gap: 0.5rem; }
@@ -352,7 +443,7 @@ ul, ol { padding: 0; list-style: none; }
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: var(--z-nav);
-  height: 76px;
+  height: var(--nav-h);
   display: flex;
   align-items: center;
   transition: height var(--dur-slow) var(--ease-out), background-color var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow) var(--ease-out);
@@ -465,6 +556,7 @@ body.menu-open .mobile-menu { clip-path: inset(0 0 0 0); visibility: visible; tr
 body.menu-open .mobile-menu-links a { transform: none; opacity: 1; }
 body.menu-open .mobile-menu-links a:nth-child(2) { transition-delay: 80ms; }
 body.menu-open .mobile-menu-links a:nth-child(3) { transition-delay: 160ms; }
+body.menu-open .mobile-menu-links a:nth-child(4) { transition-delay: 240ms; }
 .mobile-menu-links a .btn-arrow { width: 1.6rem; height: 1.6rem; color: var(--teal-400); }
 .mobile-menu-foot { display: flex; justify-content: space-between; align-items: end; color: var(--dk-fg-muted); font-size: var(--fs-small); }
 body.menu-open { overflow: hidden; }
@@ -479,7 +571,6 @@ body.menu-open .mobile-menu-art circle { transform: scale(1); }
 body.menu-open .site-nav::after { transform: scaleX(0); }
 
 @media (max-width: 767.98px) {
-  .site-nav { height: 68px; }
   .site-nav.is-scrolled { height: 60px; }
   .nav-links { display: none; }
   .nav-toggle { display: inline-flex; }
@@ -498,7 +589,7 @@ body.menu-open .site-nav::after { transform: scaleX(0); }
   background: color-mix(in srgb, var(--surface) 60%, transparent);
   transition: border-color var(--dur), background-color var(--dur), transform var(--dur) var(--ease-out), box-shadow var(--dur);
 }
-.theme-toggle:hover { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); transform: translateY(-1px); }
+.theme-toggle:hover, .theme-toggle.vd-held { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); transform: translateY(-1px); }
 .theme-toggle:active { transform: scale(0.94); }
 .theme-toggle svg { position: absolute; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 600ms var(--ease-spring), opacity 300ms; }
 .theme-toggle .icon-sun { opacity: 1; transform: rotate(0) scale(1); }
@@ -506,6 +597,59 @@ body.menu-open .site-nav::after { transform: scaleX(0); }
 [data-theme="dark"] .theme-toggle .icon-sun { opacity: 0; transform: rotate(90deg) scale(0.4); }
 [data-theme="dark"] .theme-toggle .icon-moon { opacity: 1; transform: rotate(0) scale(1); color: var(--violet-neon); }
 .site-nav.over-dark .theme-toggle, body.menu-open .theme-toggle { border-color: var(--dk-line-strong); background: color-mix(in srgb, var(--dk-fg) 8%, transparent); }
+/* Tactile detent on a press: the new glyph clicks round one notch, the way the dial is turning */
+.theme-toggle.is-detent svg { --vd-turn: -1; animation: vd-detent 460ms var(--ease-spring); }
+[data-theme="dark"] .theme-toggle.is-detent svg { --vd-turn: 1; }
+@keyframes vd-detent { from { transform: rotate(calc(var(--vd-turn) * -28deg)) scale(0.8); } }
+
+/* ---------- Vault dial theme transition ----------
+   A toggle click runs a View Transition (ui.js): the new theme opens through a circular aperture
+   from the button's centre while a calibrated dial rides the edge. Timing and colour come from the
+   --vd-* tokens. The snapshots are compositor images, so live video and cross-origin media need no
+   canvas access. Every transition rule is scoped to html.vt-active, which ui.js holds only for the
+   length of a run, so no other view transition inherits any of it. */
+
+/* Held while ui.js flips data-theme, so the new snapshot shows settled colours, not a mid-fade */
+html.vt-capturing,
+html.vt-capturing *,
+html.vt-capturing *::before,
+html.vt-capturing *::after { transition: none !important; }
+
+/* The pressed toggle and the dial each ride on their own layer above the two page snapshots */
+html.vt-active .theme-toggle.vd-origin { view-transition-name: theme-toggle; }
+html.vt-active .vault-dial-overlay.is-active { view-transition-name: vault-dial; }
+
+html.vt-active::view-transition-old(root),
+html.vt-active::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.vt-active::view-transition-old(root) { z-index: 1; }
+/* Shut until ui.js opens it, so the new theme can never show a frame early */
+html.vt-active::view-transition-new(root) { z-index: 2; clip-path: circle(0); }
+html.vt-active::view-transition-group(theme-toggle) { z-index: 3; }
+html.vt-active::view-transition-group(vault-dial) { z-index: 4; }
+/* Old copies are dropped, so the toggle never shows two glyphs. animation: none also keeps WebKit
+   from leaving its finished fade-out listed against a pseudo-element that was never rendered. */
+html.vt-active::view-transition-old(theme-toggle),
+html.vt-active::view-transition-old(vault-dial) { display: none; animation: none; }
+html.vt-active::view-transition-new(theme-toggle),
+html.vt-active::view-transition-new(vault-dial) { animation: none; mix-blend-mode: normal; }
+
+/* The dial: built once by ui.js, displayed only during a run. Its view-transition-name is what
+   paints it above the aperture; a z-index cannot reach over the transition layer. The z-index here
+   only serves the 120ms fade after a run is cut short, when the dial is an ordinary layer again. */
+.vault-dial-overlay {
+  position: fixed; inset: 0;
+  z-index: 10000;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.vault-dial-overlay.is-active { display: block; }
+/* One canvas, drawn by ui.js in the --vd-* colours of the theme being revealed */
+.vault-dial-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+@media (prefers-reduced-motion: reduce) { .vault-dial-overlay { display: none !important; } }
+@media print { .vault-dial-overlay { display: none !important; } }
 
 /* ---------- Footer ---------- */
 .site-footer {

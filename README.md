@@ -129,20 +129,20 @@ flowchart LR
 
 ```text
 ourbank-website/
-├── index.html              Landing: hero, money movement, why OurBank, services, footer
+├── index.html              Landing: hero, meet OurBank, ecosystem band, money movement, why OurBank, use modes, services, footer
 ├── login.html              Sign in with the secure-connection visual
 ├── registration.html       Open an account with the account-opening steps
 ├── dashboard.html          Balance, deposit / withdraw, transaction history
 ├── assets/
 │   ├── css/
 │   │   ├── tokens.css      Design tokens: light + dark palettes, type scale, motion
-│   │   ├── base.css        Reset, typography, buttons, forms, nav, footer, reveals, toggle
+│   │   ├── base.css        Reset, typography, buttons, forms, nav, marquee, footer, reveals, toggle
 │   │   ├── home.css        Homepage sections and financial visualisations
 │   │   ├── auth.css        Login and registration layouts and panels
 │   │   └── dashboard.css   Dashboard ledger, actions and history
 │   ├── js/
 │   │   ├── ui.js           Shared: theme engine, nav, reveals, counters, toasts
-│   │   ├── home.js         Hero choreography and services interactions
+│   │   ├── home.js         Hero choreography, ambient video, use-mode tabs, services interactions
 │   │   ├── auth.js         login() and addUser() with inline feedback
 │   │   └── dashboard.js    Banking logic, balance chart, transaction feedback
 │   └── screenshots/        README previews

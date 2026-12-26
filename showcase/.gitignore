@@ -1,0 +1,3 @@
+# Raw screencast frames and intermediate clips (regenerated on every run)
+.work/
+node_modules/
